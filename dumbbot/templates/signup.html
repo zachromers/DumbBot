@@ -3,12 +3,12 @@
 {% macro error(name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
 {% macro described(name) %}{% if errors[name] %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}{% endmacro %}
 {% block content %}
-<h1>Text a question, get a short answer</h1>
-<p>DumbBot answers questions by text message, using AI. It works on any phone that can text, including a flip phone.</p>
+<h1>Have a question about your rental? Text it.</h1>
+<p>DumbBot is an AI assistant for tenants of Romersberger Properties. Text it a question about renting or maintenance and get a short answer back. It works on any phone that can text, including a flip phone.</p>
 
 <div class="lcd" role="group" aria-label="Example conversation">
-<p>You: How long do I boil an egg?</p>
-<p>DumbBot: About 7 minutes for a jammy yolk, 11 for hard boiled. Cool it in ice water so it peels easily.</p>
+<p>You: My kitchen sink is draining slowly. What can I try?</p>
+<p>DumbBot: Clear any debris from the drain, then try a sink plunger with a few inches of hot tap water. Skip chemical cleaners, which can damage pipes. If it's still slow, contact your property manager.</p>
 </div>
 
 <form method="post" action="{{ url_for('signup.submit') }}">
