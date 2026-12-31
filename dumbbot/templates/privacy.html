@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block content %}
+<h1>Privacy Policy</h1>
+<p>Last updated December 31, 2026</p>
+
+<p>This policy explains how {% if brand_name %}{{ brand_name }} ("we"), which operates the DumbBot text message program, handles{% else %}DumbBot ("we") handles{% endif %} your information.</p>
+
+<h2>What we collect</h2>
+<p>When you sign up, we store your mobile number, the consent wording you agreed to, and the date and time. When you text DumbBot, we store your number, your messages and the answers. Our server logs may include technical details such as your IP address and the last four digits of your number.</p>
+
+<h2>How we use it</h2>
+<p>We use it to answer your texts, to keep track of the conversation, to approve numbers, and to keep a record of your consent.</p>
+
+<h2>Who handles it</h2>
+<p>Twilio carries the text messages, so it receives your number and what is sent. Anthropic, the company behind the Claude AI, receives the text of your messages to write the answers. We don't send Anthropic your phone number unless you include it in a message. Each keeps data under its own policies. Our hosting provider stores data for us.</p>
+<p><strong>We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.</strong></p>
+
+<h2>How long we keep it</h2>
+<p>A conversation is no longer used after {{ history_hours }} hours without a message, and it is deleted the next time DumbBot saves a conversation. Text RESET to delete yours sooner. We keep sign-up records as proof of consent.</p>
+
+<h2>Terms</h2>
+<p>Use of DumbBot is also covered by our <a href="{{ url_for('signup.terms') }}">Terms of Service</a>.</p>
+
+<h2>Your choices</h2>
+<p>Reply STOP to stop all messages, or HELP for help.{% if support_email %} To ask a question or have your sign-up record deleted, email <a href="mailto:{{ support_email }}">{{ support_email }}</a>.{% endif %}</p>
+{% endblock %}

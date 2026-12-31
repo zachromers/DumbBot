@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Terms of Service{% endblock %}
+{% block content %}
+<h1>Terms of Service</h1>
+<p>Last updated December 31, 2026</p>
+
+<p>These terms are an agreement between you and {% if brand_name %}{{ brand_name }} ("we"), which operates DumbBot{% else %}DumbBot ("we"){% endif %}.</p>
+
+<h2>What DumbBot does</h2>
+<p>DumbBot is a text message program. You text it a question and it texts back a short answer written by AI. Numbers are approved by hand, and we may decline or remove a number at any time.</p>
+
+<h2>SMS Terms</h2>
+<ul>
+<li><strong>Program:</strong> By signing up, you agree to receive conversational text messages from DumbBot{% if brand_name %}, operated by {{ brand_name }}{% endif %}. They are answers to what you text in and replies to commands. DumbBot does not send marketing messages.</li>
+<li><strong>Frequency:</strong> Message frequency varies: up to 3 texts for each message you send.</li>
+<li><strong>Cost:</strong> Message and data rates may apply, depending on your mobile plan. DumbBot does not charge you.</li>
+<li><strong>Opting out:</strong> Reply STOP at any time to stop all messages. You may get one last text confirming it. Reply START to turn messages back on.</li>
+<li><strong>Help:</strong> Reply HELP for help{% if support_email %}, or email <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %}.</li>
+<li><strong>Carriers:</strong> Mobile carriers are not liable for delayed or undelivered messages.</li>
+</ul>
+
+<h2>Your responsibilities</h2>
+<p>Sign up only with a mobile number that is yours or that you have permission to use. Don't use DumbBot for anything illegal or to harm others.</p>
+
+<h2>About the answers</h2>
+<p>Answers come from AI and can be wrong or out of date. Don't rely on them for medical, legal, financial or safety decisions. In an emergency, call 911. DumbBot is provided as is, without any guarantee that it will be available or accurate.</p>
+
+<h2>Privacy</h2>
+<p>Our <a href="{{ url_for('signup.privacy') }}">Privacy Policy</a> explains what we collect and how it is used.</p>
+{% endblock %}

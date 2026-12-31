@@ -1,4 +1,4 @@
-"""SQLite-backed per-number conversation history."""
+"""SQLite-backed per-number conversation history and sign-up records."""
 
 from __future__ import annotations
 
@@ -17,6 +17,13 @@ CREATE TABLE IF NOT EXISTS messages (
     created_at REAL NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_messages_number ON messages (from_number, id);
+CREATE TABLE IF NOT EXISTS signups (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    phone_number TEXT NOT NULL,
+    consent_text TEXT NOT NULL,
+    created_at REAL NOT NULL,
+    UNIQUE (phone_number, consent_text)
+);
 """
 
 
@@ -85,6 +92,22 @@ class HistoryStore:
     def clear(self, from_number: str) -> None:
         with closing(self._connect()) as conn, conn:
             conn.execute("DELETE FROM messages WHERE from_number = ?", (from_number,))
+
+    def record_signup(self, phone_number: str, consent_text: str) -> None:
+        """Keep the first time a number agreed to each version of the consent wording."""
+        with closing(self._connect()) as conn, conn:
+            conn.execute(
+                "INSERT OR IGNORE INTO signups (phone_number, consent_text, created_at) VALUES (?, ?, ?)",
+                (phone_number, consent_text, self.clock()),
+            )
+
+    def signups(self) -> list[tuple[str, float]]:
+        """Each signed-up number with its latest consent time, oldest first."""
+        with closing(self._connect()) as conn:
+            return conn.execute(
+                "SELECT phone_number, MAX(created_at) FROM signups "
+                "GROUP BY phone_number ORDER BY MAX(created_at)"
+            ).fetchall()
 
 
 class KeyedLocks:

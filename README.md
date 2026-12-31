@@ -32,6 +32,25 @@ The whole message must be the command. Case doesn't matter.
 
 STOP/START are handled by Twilio itself.
 
+## Sign-up page
+
+`/signup` is a public SMS opt-in form for A2P 10DLC registration, with `/terms` and
+`/privacy` alongside it. `/` redirects to it. Give the public `/signup` URL as the opt-in
+location when you register the campaign, and first set `BRAND_NAME` (exactly as
+registered) and `SUPPORT_EMAIL`, which the pages show publicly. A2P review requires the
+brand name on the terms and privacy pages.
+
+Signing up stores the number, the consent wording and the time. It **doesn't** let the
+number use the bot: to approve someone, add them to `ALLOWED_NUMBERS` and restart. To see
+who has signed up:
+
+```bash
+.venv/Scripts/flask --app wsgi signups
+```
+
+There is one messaging checkbox because the bot only sends conversational replies. If you
+ever send marketing texts, they need their own separate, optional checkbox.
+
 ## Local setup
 
 ```bash
@@ -89,9 +108,11 @@ See `.env.example` for every setting.
 ```
 dumbbot/
   app.py            Flask app, webhook, signature and URL reconstruction, Twilio sender
+  signup.py         Sign-up form, terms and privacy pages, `signups` command
+  templates/        HTML for those pages
   bot.py            Commands, history, Claude call, error handling (background worker)
   claude_client.py  Messages API request and response handling
-  storage.py        SQLite history and per-number locks
+  storage.py        SQLite history, sign-ups and per-number locks
   textproc.py       Markdown stripping, GSM-7 folding, SMS splitting
   config.py         Environment configuration and the default system prompt
 tests/              pytest suite (Claude and Twilio are faked, so no network calls)

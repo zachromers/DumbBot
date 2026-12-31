@@ -12,6 +12,7 @@ from twilio.twiml.messaging_response import MessagingResponse
 
 from .bot import Bot, Responder, Sender, mask
 from .config import Config
+from .signup import create_signup_blueprint
 from .storage import HistoryStore
 
 log = logging.getLogger(__name__)
@@ -78,9 +79,14 @@ def create_app(
         log.warning(SKIP_WARNING)
     if not config.allowed_numbers:
         log.warning("ALLOWED_NUMBERS is empty: every incoming message will be ignored.")
+    if not config.brand_name:
+        log.warning("BRAND_NAME is not set: the terms and privacy pages must name your registered A2P brand.")
+    if not config.support_email:
+        log.warning("SUPPORT_EMAIL is not set: the sign-up, terms and privacy pages show no contact address.")
 
     app = Flask(__name__)
     app.extensions["dumbbot"] = bot
+    app.register_blueprint(create_signup_blueprint(config, store))
 
     @app.post("/sms")
     def sms() -> Response:

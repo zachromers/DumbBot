@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Sign-up received{% endblock %}
+{% block content %}
+<h1>Thanks, we have your sign-up</h1>
+<p>You agreed to receive text messages from DumbBot. Your number now needs to be approved by hand. Once it is, DumbBot will reply when you text it a question. It won't text you first.</p>
+<p>Message frequency varies: up to 3 texts for each message you send. Msg &amp; data rates may apply. Reply HELP for help or STOP to opt out at any time.</p>
+{% if support_email %}<p>Questions? Email <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>{% endif %}
+{% endblock %}

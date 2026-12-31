@@ -50,6 +50,8 @@ class Config:
     twilio_from_number: str | None = None
     skip_twilio_validation: bool = False
     public_base_url: str | None = None
+    support_email: str | None = None
+    brand_name: str | None = None
     claude_model: str = "claude-sonnet-5-5"
     claude_max_tokens: int = 300
     claude_effort: str | None = "low"
@@ -87,6 +89,8 @@ class Config:
             twilio_from_number=env.get("TWILIO_FROM_NUMBER", "").strip() or None,
             skip_twilio_validation=_bool(env.get("SKIP_TWILIO_VALIDATION")),
             public_base_url=env.get("PUBLIC_BASE_URL", "").strip().rstrip("/") or None,
+            brand_name=env.get("BRAND_NAME", "").strip() or None,
+            support_email=env.get("SUPPORT_EMAIL", "").strip() or None,
             claude_model=env.get("CLAUDE_MODEL", "").strip() or "claude-sonnet-5-5",
             claude_max_tokens=_int(env, "CLAUDE_MAX_TOKENS", 300),
             claude_effort=effort,

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} - DumbBot</title>
+<style>
+:root { --ink:#1d2621; --muted:#56615a; --line:#aab3ab; --shell:#e9ece7; --lcd:#c3d1a5; --key:#24483a; --error:#a32a1c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--shell); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+header, main, footer { max-width:36rem; margin:0 auto; padding:0 1.25rem; }
+header { padding-top:1.5rem; }
+main { padding-top:1.75rem; padding-bottom:2.5rem; }
+footer { padding-top:1rem; padding-bottom:2rem; border-top:1px solid var(--line); font-size:.9rem; }
+footer a { margin-right:1.25rem; }
+a { color:var(--key); }
+.brand { font:700 1.1rem ui-monospace,Consolas,monospace; color:var(--ink); text-decoration:none; }
+h1 { font-size:2rem; line-height:1.15; margin:0 0 .75rem; text-wrap:balance; }
+h2 { font-size:1.15rem; margin:2rem 0 .4rem; }
+p { margin:0 0 1rem; }
+ul { margin:0 0 1rem; padding-left:1.25rem; }
+li { margin-bottom:.5rem; }
+.lcd { background:var(--lcd); border:2px solid var(--ink); border-radius:6px; padding:.9rem 1rem; margin:1.5rem 0 2rem; font:.95rem/1.5 ui-monospace,Consolas,monospace; }
+.lcd p { margin:0; }
+.lcd p + p { margin-top:.6rem; }
+.field { margin-bottom:1.5rem; }
+.field > label:not(.check) { display:block; font-weight:650; margin-bottom:.35rem; }
+.phone { display:flex; align-items:center; background:#fff; border:1px solid var(--muted); border-radius:6px; }
+.phone span { padding-left:.8rem; color:var(--muted); }
+.phone input { flex:1; min-width:0; border:0; background:none; padding:.75rem .7rem; font:inherit; color:inherit; border-radius:6px; }
+.phone input:focus { outline:none; }
+.phone:focus-within, a:focus-visible, button:focus-visible, .check input:focus-visible { outline:3px solid var(--key); outline-offset:2px; }
+.check { display:flex; gap:.75rem; align-items:flex-start; }
+.check input { flex:none; width:1.3rem; height:1.3rem; margin:.15rem 0 0; accent-color:var(--key); }
+.check strong { display:block; }
+.error { color:var(--error); font-weight:600; margin:.4rem 0 0; }
+button { width:100%; padding:.9rem; border:0; border-radius:6px; background:var(--key); color:#fff; font:inherit; font-weight:650; cursor:pointer; }
+button:hover { background:#18352a; }
+.fine { margin-top:1.5rem; font-size:.95rem; color:var(--muted); }
+.fine p { margin-bottom:.6rem; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="{{ url_for('signup.form') }}">DumbBot</a></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>
+{% if brand_name %}<p>DumbBot is operated by {{ brand_name }}.</p>
+{% endif %}<a href="{{ url_for('signup.form') }}">Sign up</a>
+<a href="{{ url_for('signup.terms') }}">Terms of Service</a>
+<a href="{{ url_for('signup.privacy') }}">Privacy Policy</a>
+</footer>
+</body>
+</html>

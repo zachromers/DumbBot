@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Sign up for texts{% endblock %}
+{% macro error(name) %}{% if errors[name] %}<p class="error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}{% endmacro %}
+{% macro described(name) %}{% if errors[name] %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}{% endmacro %}
+{% block content %}
+<h1>Text a question, get a short answer</h1>
+<p>DumbBot answers questions by text message, using AI. It works on any phone that can text, including a flip phone.</p>
+
+<div class="lcd" role="group" aria-label="Example conversation">
+<p>You: How long do I boil an egg?</p>
+<p>DumbBot: About 7 minutes for a jammy yolk, 11 for hard boiled. Cool it in ice water so it peels easily.</p>
+</div>
+
+<form method="post" action="{{ url_for('signup.submit') }}">
+<div class="field">
+<label for="phone">Mobile phone number (required)</label>
+<div class="phone"><span aria-hidden="true">+1</span>
+<input id="phone" name="phone" type="tel" autocomplete="tel-national" placeholder="(555) 000-0000" maxlength="25" required value="{{ values.phone }}"{{ described("phone") }}></div>
+{{ error("phone") }}
+</div>
+
+<div class="field">
+<label class="check"><input type="checkbox" name="sms_consent" value="yes" required{% if values.sms_consent %} checked{% endif %}{{ described("sms_consent") }}>
+<span><strong>Text messages from DumbBot</strong>{{ consent_text }}</span></label>
+{{ error("sms_consent") }}
+</div>
+
+<div class="field">
+<label class="check"><input type="checkbox" name="terms" value="yes" required{% if values.terms %} checked{% endif %}{{ described("terms") }}>
+<span>I have read and agree to the <a href="{{ url_for('signup.terms') }}">Terms of Service</a> and <a href="{{ url_for('signup.privacy') }}">Privacy Policy</a>.</span></label>
+{{ error("terms") }}
+</div>
+
+<button type="submit">Yes, sign me up!</button>
+</form>
+
+<div class="fine">
+<p>Msg &amp; data rates may apply. Message frequency varies with how often you text. Consent is not a condition of any purchase. DumbBot does not send marketing messages.</p>
+<p>Reply STOP to opt out at any time. Reply HELP for help{% if support_email %}, or email <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %}.</p>
+<p>Each number is approved by hand before DumbBot will reply to it.</p>
+</div>
+{% endblock %}
